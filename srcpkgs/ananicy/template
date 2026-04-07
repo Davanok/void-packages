@@ -1,0 +1,24 @@
+# Template file for 'ananicy'
+pkgname=ananicy
+version=2.2.1
+revision=1
+short_desc="Auto nice daemon that adjusts process priorities"
+maintainer="Davanok <r9195253857@gmail.com>"
+license="GPL-3.0-or-later"
+homepage="https://github.com/Nefelim4ag/Ananicy"
+distfiles="https://github.com/Nefelim4ag/Ananicy/archive/refs/tags/${version}.tar.gz"
+checksum=3e33c3c84d29f93b64079e67eb56c39a4d40b0591e52db171156981b72f648b1
+
+conf_files="/etc/ananicy.d/ananicy.conf"
+
+do_install() {
+    # Install runit service
+    vmkdir etc/sv/ananicy
+    vinstall ${FILESDIR}/run 0755 etc/sv/ananicy
+    vinstall ${FILESDIR}/finish 0755 etc/sv/ananicy
+
+    # Install configurations
+    vmkdir etc/ananicy.d
+
+    vcopy "${FILESDIR}/ananicy.d/*" etc/ananicy.d
+}
