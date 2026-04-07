@@ -1,0 +1,33 @@
+# Template file for package "supabase"
+
+pkgname=supabase-cli
+version=2.84.2
+revision=1
+build_style=go
+go_import_path=github.com/supabase/cli
+short_desc="CLI for Supabase, an open source Firebase alternative"
+maintainer="Davanok <r9195253857@gmail.com>"
+license="MIT"
+homepage="https://supabase.com/docs/reference/cli/about"
+distfiles="https://github.com/supabase/cli/archive/refs/tags/v${version}.tar.gz>supabase-${version}.tar.gz"
+checksum=4eefac9d0abd093fa35035013da4abddc0914c1c74c1a3ea46bdd4ac108b12f3
+hostmakedepends="go"
+
+wrksrc="cli-${version}"
+
+do_build() {
+	export CGO_CPPFLAGS="$CPPFLAGS"
+	export CGO_CFLAGS="$CFLAGS"
+	export CGO_CXXFLAGS="$CXXFLAGS"
+	export CGO_LDFLAGS="$LDFLAGS"
+
+	go build -v -o supabase -ldflags "\
+		-X github.com/supabase/cli/internal/utils.Version=${version}" \
+		.
+}
+
+do_install() {
+	vbin supabase
+	vlicense LICENSE
+	vdoc README.md
+}
