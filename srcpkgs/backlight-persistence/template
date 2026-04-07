@@ -1,0 +1,15 @@
+# Template file for 'backlight-runit'
+pkgname=backlight-persistence
+version=1.0
+revision=1
+short_desc="Runit service to persist backlight brightness"
+maintainer="Davanok <r9195253857@gmail.com>"
+license="MIT"
+homepage="https://github.com/madand/runit-services"
+distfiles="https://github.com/madand/runit-services/archive/refs/heads/master.tar.gz"
+checksum=e1ca4d4194f0d89f4d8270d819ef2100fed1c4f43780320252580a05c73a94c3
+
+do_install() {
+    vmkdir etc/sv/backlight
+    vcopy ${wrksrc}/backlight/* etc/sv/backlight
+}
