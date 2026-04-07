@@ -1,0 +1,76 @@
+# Template file for 'material-symbols'
+pkgname=material-symbols
+version=4.0.0.r119.gc51274e9
+revision=1
+
+short_desc="Material Design icons and symbols (fonts)"
+maintainer="Davanok <r9195253857@gmail.com>"
+license="Apache-2.0"
+homepage="https://github.com/google/material-design-icons"
+
+_base="https://github.com/google/material-design-icons/raw/refs/heads/master"
+
+distfiles="
+ ${_base}/font/MaterialIcons-Regular.ttf
+ ${_base}/font/MaterialIconsOutlined-Regular.otf
+ ${_base}/font/MaterialIconsRound-Regular.otf
+ ${_base}/font/MaterialIconsSharp-Regular.otf
+ ${_base}/font/MaterialIconsTwoTone-Regular.otf
+ ${_base}/variablefont/MaterialSymbolsOutlined%5BFILL,GRAD,opsz,wght%5D.ttf>MaterialSymbolsOutlined.ttf
+ ${_base}/variablefont/MaterialSymbolsRounded%5BFILL,GRAD,opsz,wght%5D.ttf>MaterialSymbolsRounded.ttf
+ ${_base}/variablefont/MaterialSymbolsSharp%5BFILL,GRAD,opsz,wght%5D.ttf>MaterialSymbolsSharp.ttf
+ ${_base}/variablefont/MaterialSymbolsOutlined%5BFILL,GRAD,opsz,wght%5D.woff2>MaterialSymbolsOutlined.woff2
+ ${_base}/variablefont/MaterialSymbolsRounded%5BFILL,GRAD,opsz,wght%5D.woff2>MaterialSymbolsRounded.woff2
+ ${_base}/variablefont/MaterialSymbolsSharp%5BFILL,GRAD,opsz,wght%5D.woff2>MaterialSymbolsSharp.woff2"
+
+checksum="
+ef149f08bdd2ff09a4e2c8573476b7b0f3fbb15b623954ade59899e7175bedda
+b63fa9edd75e3c20328e04ad31dcc38ce76411f3f9ea1a1ff87f49e5ba874b05
+bad85e5454b6288104ce03806c37323bcd8f145e3094e727860173ac8c91062e
+095a95043a8574c90770ecdc0af53f8b8b5043a816320107e55e2d237d8ff9de
+03ccf13774af5b5cbbad641dfa33038d4e9f4b7979eedc2c0a15f06bf9eb33cd
+f7d8494e8e6a9f6396af1436b437921a5ac684402135dfcc4e01b4eb5e65092f
+8c1221aa1aa59e760e151d36eae4707124f3de261a81e86b694e73a87b4cc518
+533e48970d1dfaa956eb6697954779d2e73f276871f187bfa2e5166f7be64707
+9f8e94f0b45dedf9a6a71d1a942e1e2d1b865d430a1a2f62f0bda391042d1a4f
+89ab9e6e0950141553a0729ecee2ee0ecbb93d519320c8a8f863f2327f45789e
+3a5fb9de3a14a2668751f10d89ca6dee77b59b2cee2e5e1a805c92b6f26a8299
+"
+
+skip_extraction="
+MaterialIcons-Regular.ttf
+MaterialIconsOutlined-Regular.otf
+MaterialIconsRound-Regular.otf
+MaterialIconsSharp-Regular.otf
+MaterialIconsTwoTone-Regular.otf
+MaterialSymbolsOutlined.ttf
+MaterialSymbolsRounded.ttf
+MaterialSymbolsSharp.ttf
+MaterialSymbolsOutlined.woff2
+MaterialSymbolsRounded.woff2
+MaterialSymbolsSharp.woff2
+"
+do_install() {
+    # Define the path to where the files actually live in the cache
+    local _distdir="${XBPS_SRCDISTDIR}/${pkgname}-${version}"
+
+    # Install standard Material Icons
+    vmkdir usr/share/fonts/material-icons
+    for f in MaterialIcons-Regular.ttf MaterialIconsOutlined-Regular.otf \
+             MaterialIconsRound-Regular.otf MaterialIconsSharp-Regular.otf \
+             MaterialIconsTwoTone-Regular.otf; do
+        vinstall "${_distdir}/${f}" 644 usr/share/fonts/material-icons
+    done
+
+    # Install Material Symbols (Variable Fonts)
+    vmkdir usr/share/fonts/material-symbols
+    for f in MaterialSymbolsOutlined.ttf MaterialSymbolsRounded.ttf MaterialSymbolsSharp.ttf; do
+        vinstall "${_distdir}/${f}" 644 usr/share/fonts/material-symbols
+    done
+
+    # Install WOFF2 versions
+    vmkdir usr/share/fonts/material-symbols-woff2
+    for f in MaterialSymbolsOutlined.woff2 MaterialSymbolsRounded.woff2 MaterialSymbolsSharp.woff2; do
+        vinstall "${_distdir}/${f}" 644 usr/share/fonts/material-symbols-woff2
+    done
+}
