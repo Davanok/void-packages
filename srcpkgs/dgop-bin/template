@@ -1,0 +1,47 @@
+# Template file for 'dgop-bin'
+pkgname=dgop-bin
+version=0.2.2
+revision=1
+archs="x86_64 aarch64"
+create_wrksrc=yes
+short_desc="System monitoring CLI + REST API"
+maintainer="Davanok <r9195253857@gmail.com>"
+license="MIT"
+homepage="https://github.com/AvengeMedia/dgop"
+
+provides="dgop-${version}_${revision}"
+conflicts="dgop>=0"
+
+case "$XBPS_TARGET_MACHINE" in
+	x86_64)
+		_barch="amd64"
+		_bin_sha256="e28d2b9588d91271f152487d62bd10159f6477536187ec79e27c6308c0a0abcc"
+		;;
+	aarch64)
+		_barch="arm64"
+		_bin_sha256="d372ed1cdfcbbd49bfa83db3c3b1f6655a3ee9ea475ba349097bdbe199a2a5fd"
+		;;
+esac
+
+distfiles="https://github.com/AvengeMedia/dgop/releases/download/v${version}/dgop-linux-${_barch}.gz
+ https://raw.githubusercontent.com/AvengeMedia/dgop/v${version}/LICENSE>LICENSE-${version}
+ https://raw.githubusercontent.com/AvengeMedia/dgop/v${version}/README.md>README-${version}.md"
+
+checksum="${_bin_sha256}
+ 4cee96286c5b7da9763a4694868bb1853b33bb1558821e0c609ad2eabd426bfa
+ ad08e6053d9a42ba5019e3224c3d9b4e2a3d1a428a670269d338e8d7720ac76b"
+
+do_extract() {
+	# Copy text files into $wrksrc and rename them to their base names
+	cp "${XBPS_SRCDISTDIR}/${pkgname}-${version}/LICENSE-${version}" LICENSE
+	cp "${XBPS_SRCDISTDIR}/${pkgname}-${version}/README-${version}.md" README.md
+	
+	# Extract binary archive directly into the $wrksrc path
+	zcat "${XBPS_SRCDISTDIR}/${pkgname}-${version}/dgop-linux-${_barch}.gz" > dgop
+}
+
+do_install() {
+	vbin dgop
+	vlicense LICENSE
+	vdoc README.md
+}

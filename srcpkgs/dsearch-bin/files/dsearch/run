@@ -1,0 +1,5 @@
+#!/bin/sh
+# Redirect stderr to stdout so it gets picked up by the logger
+exec 2>&1
+# Use exec to run the search service
+exec dsearch serve

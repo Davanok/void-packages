@@ -1,0 +1,55 @@
+# Template file for 'dms-shell'
+pkgname=dms-shell
+version=1.4.4
+revision=6
+hostmakedepends="go"
+depends="dgop quickshell"
+short_desc="Quickshell-based desktop shell with Material 3 design principles"
+maintainer="Davanok <r9195253857@gmail.com>"
+license="MIT"
+homepage="https://github.com/AvengeMedia/DankMaterialShell"
+distfiles="https://github.com/AvengeMedia/DankMaterialShell/archive/refs/tags/v${version}.tar.gz"
+checksum=9a23a717eef088da3d25b355d4f13feff7499bbafe5e93c9fa379ee15e962709
+
+do_build() {
+	local _ldflags="-linkmode=external -extldflags \"${LDFLAGS}\" -X main.Version=v${version}"
+	
+	cd core
+	
+	go build -v \
+		-tags distro_binary \
+		-trimpath \
+		-buildmode=pie \
+		-mod=readonly \
+		-modcacherw \
+		-ldflags="${_ldflags}" \
+		-o ../dms ./cmd/dms
+
+	cd ..
+	./dms completion bash > dms.bash
+	./dms completion zsh > dms.zsh
+	./dms completion fish > dms.fish
+}
+
+do_install() {
+	# Install the compiled Go binary
+	vbin dms
+
+	# Install Quickshell QML components
+	vmkdir usr/share/quickshell/dms
+	cp -r quickshell/* ${DESTDIR}/usr/share/quickshell/dms/
+
+	# Install documentation
+	vdoc README.md
+	vmkdir usr/share/doc/${pkgname}
+	cp -r docs/* ${DESTDIR}/usr/share/doc/${pkgname}/
+	
+	# Install desktop entry and icon
+	vinstall assets/dms-open.desktop 644 usr/share/applications
+	vinstall assets/danklogo.svg 644 usr/share/icons/hicolor/scalable/apps
+
+	# Install shell completions
+	vcompletion dms.bash bash dms
+	vcompletion dms.zsh zsh dms
+	vcompletion dms.fish fish dms
+}

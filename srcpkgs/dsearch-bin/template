@@ -1,0 +1,49 @@
+# Template file for 'dsearch-bin'
+pkgname=dsearch-bin
+version=0.2.0
+revision=1
+archs="x86_64 aarch64"
+create_wrksrc=yes
+short_desc="Fast filesystem search service"
+maintainer="r9195253857@gmail.com <r9195253857@gmail.com>"
+license="MIT"
+homepage="https://github.com/AvengeMedia/danksearch"
+
+provides="dsearch-${version}_${revision}"
+conflicts="dsearch>=0"
+
+case "$XBPS_TARGET_MACHINE" in
+	x86_64)
+		_barch="amd64"
+		_bin_sha256="36cac5eade070dc750ac4a489f22d8e104037a988db40c06f3af92d736017bd6"
+		;;
+	aarch64)
+		_barch="arm64"
+		_bin_sha256="953cf4cfbafb79e7a7d42a98c82f72f47579229e92c7493453fb4aaa4b271880"
+		;;
+esac
+
+distfiles="https://github.com/AvengeMedia/danksearch/releases/download/v${version}/dsearch-linux-${_barch}.gz
+ https://raw.githubusercontent.com/AvengeMedia/danksearch/v${version}/LICENSE>LICENSE-${version}
+ https://raw.githubusercontent.com/AvengeMedia/danksearch/v${version}/README.md>README-${version}.md"
+
+checksum="${_bin_sha256}
+ 4cee96286c5b7da9763a4694868bb1853b33bb1558821e0c609ad2eabd426bfa
+ 6a4cb2d57168eff67f565dc45b71cf118b6c02f69c3fa35184fd670196c54306"
+
+do_extract() {
+	# Decompress the binary manually
+	zcat "${XBPS_SRCDISTDIR}/${pkgname}-${version}/dsearch-linux-${_barch}.gz" > dsearch
+	
+	# Bring in the docs
+	cp "${XBPS_SRCDISTDIR}/${pkgname}-${version}/LICENSE-${version}" LICENSE
+	cp "${XBPS_SRCDISTDIR}/${pkgname}-${version}/README-${version}.md" README.md
+}
+
+do_install() {
+	vbin dsearch
+	vlicense LICENSE
+	vdoc README.md
+
+        vsv dsearch
+}
